@@ -1,0 +1,15 @@
+{
+  "name": "sidequests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared bucket lists for trips, with memory cards when you finish them",
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": { "concurrently": "^9.2.0" },
+  "engines": { "node": ">=22.22" }
+}

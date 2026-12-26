@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f4f0e6;
+  --color-sheet: #fffdf8;
+  --color-ink: #23262a;
+  --color-muted: #625f57;
+  --color-line: #dbd4c3;
+  --color-pine: #1f6357;
+  --color-pine-dark: #174b42;
+  --color-ochre: #85600c;
+  --color-river: #2c5a86;
+  --color-danger: #a3362a;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-bold tracking-tight; }
+  button, a { @apply cursor-pointer; }
+  :focus-visible { outline: 2px solid var(--color-pine); outline-offset: 2px; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .btn-primary { @apply btn bg-pine text-white hover:bg-pine-dark; }
+  .btn-plain { @apply btn border border-line bg-sheet text-ink hover:border-muted; }
+  .btn-text { @apply min-h-11 rounded px-2 text-sm font-semibold text-muted underline-offset-4 hover:text-ink hover:underline; }
+  .field { @apply block text-sm font-semibold; }
+  .input { @apply mt-1 block min-h-11 w-full rounded-lg border border-line bg-sheet px-3 text-base font-normal text-ink placeholder:text-muted/70; }
+  .sheet { @apply rounded-xl border border-line bg-sheet; }
+  .error { @apply rounded-lg border border-danger/40 bg-danger/5 px-3 py-2 text-sm text-danger; }
+}
+
+dialog {
+  margin: auto;
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+}
+dialog::backdrop { background: rgb(35 38 42 / 0.5); }
+
+/* The postmark that lands on a finished trip. */
+.stamp {
+  @apply pointer-events-none grid size-20 shrink-0 -rotate-12 place-content-center rounded-full border-2 border-pine text-center font-display text-xs font-bold leading-tight text-pine;
+  box-shadow: inset 0 0 0 3px var(--color-sheet), inset 0 0 0 4px var(--color-pine);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stamp-land { animation: stamp-land 0.35s ease-out both; }
+}
+@keyframes stamp-land {
+  from { transform: scale(1.8) rotate(-30deg); opacity: 0; }
+}
